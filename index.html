@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charles Auto Mechanic – Rabat, Malta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amber: #E8A020;
+    --amber-light: #F5C550;
+    --amber-dim: #9E6910;
+    --dark: #0D0D0D;
+    --dark2: #141414;
+    --dark3: #1C1C1C;
+    --dark4: #252525;
+    --dark5: #303030;
+    --off-white: #F0EBE0;
+    --muted: #888070;
+    --border: rgba(255,255,255,0.07);
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--off-white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 68px;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--amber); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+
+  .nav-cta {
+    background: var(--amber);
+    color: var(--dark);
+    padding: 0.5rem 1.5rem;
+    border-radius: 2px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--off-white); border-radius: 1px; transition: all 0.3s; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 5vw 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(232,160,32,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,160,32,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,160,32,0.08) 0%, transparent 65%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 820px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.1s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--amber);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.25s forwards;
+  }
+  .hero-title .accent { color: var(--amber); display: block; }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.55s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--amber);
+    color: var(--dark);
+    padding: 0.875rem 2rem;
+    border-radius: 2px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); }
+  .btn-primary svg { transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(3px); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--off-white);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--amber); border-color: var(--amber); }
+
+  .hero-stats {
+    position: absolute; bottom: 48px; right: 5vw;
+    display: flex; gap: 2px;
+    opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .stat-card {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.75rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--amber);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 100px 5vw; }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1rem;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--amber); }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800; text-transform: uppercase;
+    line-height: 0.95; letter-spacing: -0.01em;
+    margin-bottom: 1.25rem;
+  }
+  .section-sub {
+    font-size: 1rem; font-weight: 300;
+    color: var(--muted); max-width: 480px;
+    line-height: 1.75;
+  }
+
+  /* ─── TICKER STRIP ─── */
+  .ticker {
+    overflow: hidden;
+    background: var(--amber);
+    padding: 12px 0;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+  .ticker-track {
+    display: flex; gap: 0;
+    animation: ticker 22s linear infinite;
+    width: max-content;
+  }
+  .ticker-item {
+    display: flex; align-items: center; gap: 14px;
+    font-family: var(--font-display);
+    font-size: 0.9rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--dark);
+    padding: 0 2.5rem;
+    white-space: nowrap;
+  }
+  .ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--dark); opacity: 0.4; }
+
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--dark2); }
+
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--dark2);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--amber);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover { background: var(--dark3); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 48px; height: 48px; margin-bottom: 1.75rem;
+    color: var(--amber);
+  }
+
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.03em;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-desc {
+    font-size: 0.9rem; font-weight: 300;
+    color: var(--muted); line-height: 1.8;
+  }
+
+  .service-num {
+    position: absolute; top: 1.5rem; right: 2rem;
+    font-family: var(--font-display);
+    font-size: 4rem; font-weight: 800;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* ─── WHY US ─── */
+  #why {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: center;
+  }
+
+  .why-visual {
+    position: relative;
+  }
+
+  .why-badge {
+    background: var(--amber);
+    color: var(--dark);
+    display: inline-flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    position: absolute; bottom: -20px; right: -20px;
+    font-family: var(--font-display);
+    text-align: center;
+    padding: 1rem;
+    box-shadow: 0 0 0 8px var(--dark), 0 0 0 9px rgba(232,160,32,0.3);
+    z-index: 2;
+  }
+  .why-badge .big { font-size: 2.2rem; font-weight: 800; line-height: 1; }
+  .why-badge .small { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+
+  .garage-illustration {
+    width: 100%; aspect-ratio: 4/3;
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .why-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    transition: background 0.25s;
+  }
+  .why-item:hover { background: var(--dark4); }
+
+  .why-item-icon {
+    color: var(--amber); flex-shrink: 0; margin-top: 2px;
+    width: 20px; height: 20px;
+  }
+
+  .why-item-text strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.05rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+  .why-item-text span { font-size: 0.875rem; font-weight: 300; color: var(--muted); }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: var(--dark2); }
+
+  .testimonials-header { margin-bottom: 4rem; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.25s;
+  }
+  .review-card:hover { border-color: rgba(232,160,32,0.25); transform: translateY(-3px); }
+
+  .review-stars {
+    display: flex; gap: 3px; margin-bottom: 1.25rem;
+  }
+  .star { color: var(--amber); font-size: 14px; }
+
+  .review-text {
+    font-size: 0.95rem; font-weight: 300;
+    color: #C8C0B0; line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .review-text::before { content: '\201C'; }
+  .review-text::after  { content: '\201D'; }
+
+  .review-author {
+    display: flex; align-items: center; gap: 10px;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+
+  .author-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--amber-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700;
+    color: var(--amber-light);
+    flex-shrink: 0;
+  }
+
+  .author-name { font-weight: 500; font-size: 0.9rem; }
+  .author-meta { font-size: 0.75rem; color: var(--muted); }
+
+  .review-quote-mark {
+    position: absolute; top: 1.5rem; right: 1.75rem;
+    font-family: Georgia, serif;
+    font-size: 5rem; line-height: 1;
+    color: rgba(232,160,32,0.07);
+    user-select: none;
+  }
+
+  /* ─── RATING BANNER ─── */
+  .rating-banner {
+    background: var(--amber);
+    padding: 60px 5vw;
+    display: flex; align-items: center; justify-content: center;
+    gap: 4rem; flex-wrap: wrap;
+    text-align: center;
+  }
+  .rating-item { color: var(--dark); }
+  .rating-big {
+    font-family: var(--font-display);
+    font-size: 4rem; font-weight: 800;
+    line-height: 1; display: block;
+  }
+  .rating-label {
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .rating-divider { width: 1px; height: 60px; background: rgba(0,0,0,0.15); }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw; align-items: start;
+  }
+
+  .contact-info { padding-top: 0.5rem; }
+
+  .contact-item {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+  .contact-icon-wrap {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--amber);
+  }
+  .contact-item-label {
+    font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 4px;
+  }
+  .contact-item-value {
+    font-weight: 400; font-size: 1rem;
+    color: var(--off-white);
+  }
+  .contact-item-value a { color: var(--amber); text-decoration: none; }
+  .contact-item-value a:hover { text-decoration: underline; }
+
+  .hours-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 2rem;
+    margin-top: 0.5rem;
+  }
+  .hours-row { display: flex; justify-content: space-between; font-size: 0.875rem; }
+  .hours-day { color: var(--muted); font-weight: 300; }
+  .hours-time { font-weight: 500; }
+
+  /* ─── CONTACT FORM ─── */
+  .contact-form {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+  }
+  .form-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    margin-bottom: 1.75rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label {
+    display: block; font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--dark4);
+    border: 1px solid var(--border);
+    color: var(--off-white);
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    border-radius: 0;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--amber);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--muted); opacity: 0.6; }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-group select option { background: var(--dark4); }
+
+  .form-submit {
+    width: 100%;
+    background: var(--amber);
+    color: var(--dark);
+    border: none; cursor: pointer;
+    padding: 0.9rem;
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--amber-light); transform: translateY(-1px); }
+  .form-success {
+    display: none;
+    background: rgba(30,60,30,0.6);
+    border: 1px solid rgba(100,200,100,0.3);
+    color: #7ED87E;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  /* ─── MAP PLACEHOLDER ─── */
+  .map-section { padding: 0 5vw 100px; }
+  .map-wrap {
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+  .map-wrap iframe {
+    width: 100%; height: 380px; display: block; border: 0;
+    filter: grayscale(1) contrast(1.1) invert(0.88);
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  .map-wrap:hover iframe { opacity: 1; filter: none; }
+  .map-overlay-label {
+    position: absolute; bottom: 1.5rem; left: 1.5rem;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.25rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .map-overlay-label svg { color: var(--amber); flex-shrink: 0; }
+  .map-overlay-label span { font-size: 0.85rem; font-weight: 400; color: var(--off-white); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0A0A0A;
+    border-top: 1px solid var(--border);
+    padding: 60px 5vw 30px;
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 2rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.8rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--off-white); text-decoration: none;
+  }
+  .footer-logo span { color: var(--amber); }
+  .footer-tagline { font-size: 0.875rem; color: var(--muted); margin-top: 0.5rem; font-weight: 300; }
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none; flex-wrap: wrap;
+    align-items: center;
+  }
+  .footer-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--amber); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+  .footer-badge {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.75rem; color: var(--muted);
+  }
+  .footer-badge svg { color: var(--amber); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: fixed; top: 68px; left: 0; right: 0;
+      background: var(--dark2);
+      padding: 1.5rem 5vw;
+      border-bottom: 1px solid var(--border);
+      gap: 1.25rem; z-index: 99;
+    }
+    .nav-links.open + .nav-cta { display: block; margin: 0 5vw; }
+    .hero-stats { position: static; margin-top: 3rem; flex-wrap: wrap; }
+    #why, #contact { grid-template-columns: 1fr; }
+    .why-visual { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .rating-divider { display: none; }
+  }
+
+  /* Wheelchair accessible badge */
+  .access-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.75rem;
+  }
+  .access-badge svg { color: var(--amber); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Charles <span>Auto</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:99452732" class="nav-cta">Call Now</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Triq Buqana, Ir-Rabat · Malta</div>
+    <h1 class="hero-title">
+      Expert Auto<br>
+      <span class="accent">Mechanics</span>
+    </h1>
+    <p class="hero-sub">Trusted by Maltese families for over 20 years. Honest, professional, and always on time — because your car deserves the best.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        Book a Service
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="tel:99452732" class="btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.28-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        9945 2732
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <span class="stat-num">4.9</span>
+      <span class="stat-label">Google Rating</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">37+</span>
+      <span class="stat-label">Reviews</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">20+</span>
+      <span class="stat-label">Years Active</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack">
+    <div class="ticker-item"><span>Car Servicing</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Engine Repair</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>AC Service</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Wheel Alignment</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Diagnostics</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Brake Service</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Electrical Repair</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Reliable &amp; Honest</span><div class="ticker-dot"></div></div>
+    <!-- duplicated for seamless loop -->
+    <div class="ticker-item"><span>Car Servicing</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Engine Repair</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>AC Service</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Wheel Alignment</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Diagnostics</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Brake Service</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Electrical Repair</span><div class="ticker-dot"></div></div>
+    <div class="ticker-item"><span>Reliable &amp; Honest</span><div class="ticker-dot"></div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-eyebrow">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+    </div>
+    <p class="section-sub">From routine maintenance to complex repairs — we handle it all with skill and honesty.</p>
+  </div>
+  <div class="services-grid reveal">
+
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/><path d="M4.93 19.07A10 10 0 0112 2"/></svg>
+      <div class="service-title">Full Car Servicing</div>
+      <p class="service-desc">Comprehensive inspection and maintenance covering oil changes, filters, belts, fluid levels, and all essential systems to keep your car running at its best.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M12 12v4M10 14h4"/></svg>
+      <div class="service-title">Engine &amp; Mechanical Repair</div>
+      <p class="service-desc">Expert diagnosis and repair of engine issues, gearboxes, suspension, brakes, and all major mechanical components by experienced hands.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/><circle cx="8" cy="9" r="3"/><path d="M10 9H6M8 7v4"/></svg>
+      <div class="service-title">AC Service &amp; Repair</div>
+      <p class="service-desc">Malta's heat demands a perfect AC system. We regas, repair, and service all vehicle air conditioning systems — recognised as among the best in Malta.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      <div class="service-title">Wheel Alignment</div>
+      <p class="service-desc">Precise wheel alignment to improve handling, reduce tyre wear, and keep your vehicle safe and efficient on the road.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <div class="service-title">Auto Electrical</div>
+      <p class="service-desc">Battery diagnostics, alternator checks, starter motors, wiring faults, and all vehicle electrical systems handled with precision.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6M12 9v6M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <div class="service-title">Diagnostics &amp; Inspection</div>
+      <p class="service-desc">State-of-the-art diagnostic tools to identify faults quickly and accurately — saving you time and money with an honest assessment every time.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-visual reveal">
+    <div class="garage-illustration">
+      <svg width="100%" height="100%" viewBox="0 0 500 375" xmlns="http://www.w3.org/2000/svg">
+        <rect width="500" height="375" fill="#1C1C1C"/>
+        <!-- floor -->
+        <rect x="0" y="290" width="500" height="85" fill="#161616"/>
+        <!-- Wall lines -->
+        <line x1="0" y1="290" x2="500" y2="290" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <!-- Garage door -->
+        <rect x="60" y="60" width="200" height="230" fill="#202020" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <line x1="60" y1="80" x2="260" y2="80" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="60" y1="110" x2="260" y2="110" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="60" y1="140" x2="260" y2="140" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="60" y1="170" x2="260" y2="170" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="60" y1="200" x2="260" y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="60" y1="230" x2="260" y2="230" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="60" y1="260" x2="260" y2="260" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <!-- Car silhouette -->
+        <g transform="translate(280,195)">
+          <!-- body -->
+          <rect x="0" y="30" width="170" height="55" rx="4" fill="#2A2A2A"/>
+          <!-- cabin -->
+          <path d="M20 30 Q30 5 60 5 L120 5 Q148 5 155 30Z" fill="#242424"/>
+          <!-- wheels -->
+          <circle cx="25" cy="85" r="20" fill="#111" stroke="#333" stroke-width="3"/>
+          <circle cx="25" cy="85" r="10" fill="#222"/>
+          <circle cx="145" cy="85" r="20" fill="#111" stroke="#333" stroke-width="3"/>
+          <circle cx="145" cy="85" r="10" fill="#222"/>
+          <!-- headlight -->
+          <rect x="155" y="45" width="15" height="8" rx="2" fill="#E8A020" opacity="0.8"/>
+          <!-- glow from headlight -->
+          <ellipse cx="178" cy="49" rx="10" ry="6" fill="#E8A020" opacity="0.15"/>
+        </g>
+        <!-- Tool silhouettes -->
+        <g opacity="0.25" fill="#E8A020">
+          <rect x="310" y="80" width="60" height="6" rx="3"/>
+          <rect x="330" y="40" width="5" height="45" rx="2"/>
+          <rect x="350" y="55" width="40" height="5" rx="2"/>
+          <rect x="375" y="30" width="5" height="35" rx="2"/>
+        </g>
+        <!-- Amber accent line top -->
+        <rect x="0" y="0" width="500" height="3" fill="#E8A020" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="why-badge">
+      <span class="big">20+</span>
+      <span class="small">Years of<br>Service</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-eyebrow reveal">Why Choose Us</div>
+    <h2 class="section-title reveal">Built on Trust,<br>Backed by<br>Experience</h2>
+    <p class="section-sub reveal">Charles and his team have been the go-to garage for families across Rabat and beyond — because we treat every car like our own.</p>
+    <div class="why-list reveal">
+      <div class="why-item">
+        <svg class="why-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <div class="why-item-text">
+          <strong>Honest & Transparent</strong>
+          <span>We only tell you what your car actually needs — no unnecessary upselling, ever.</span>
+        </div>
+      </div>
+      <div class="why-item">
+        <svg class="why-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <div class="why-item-text">
+          <strong>Skilled & Experienced</strong>
+          <span>Over two decades of hands-on expertise with all makes and models.</span>
+        </div>
+      </div>
+      <div class="why-item">
+        <svg class="why-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <div class="why-item-text">
+          <strong>Fair Pricing</strong>
+          <span>Competitive, reasonable rates. Quality work at a price that respects your wallet.</span>
+        </div>
+      </div>
+      <div class="why-item">
+        <svg class="why-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <div class="why-item-text">
+          <strong>Fast & Reliable</strong>
+          <span>We know your time matters. Work done right, and done on schedule.</span>
+        </div>
+      </div>
+    </div>
+    <div class="access-badge reveal">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      Wheelchair-accessible entrance
+    </div>
+  </div>
+</section>
+
+<!-- RATING BANNER -->
+<div class="rating-banner">
+  <div class="rating-item">
+    <span class="rating-big">4.9</span>
+    <span class="rating-label">Google Rating</span>
+  </div>
+  <div class="rating-divider"></div>
+  <div class="rating-item">
+    <span class="rating-big">37+</span>
+    <span class="rating-label">Happy Customers</span>
+  </div>
+  <div class="rating-divider"></div>
+  <div class="rating-item">
+    <span class="rating-big">20+</span>
+    <span class="rating-label">Years of Trust</span>
+  </div>
+  <div class="rating-divider"></div>
+  <div class="rating-item">
+    <span class="rating-big">★★★★★</span>
+    <span class="rating-label">5-Star Service</span>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-eyebrow">Reviews</div>
+    <h2 class="section-title">What Our Customers Say</h2>
+  </div>
+  <div class="reviews-grid">
+
+    <div class="review-card reveal">
+      <div class="review-quote-mark">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Super helpful and professional service, highly recommend. Really impressed!</p>
+      <div class="review-author">
+        <div class="author-avatar">RB</div>
+        <div>
+          <div class="author-name">Rosie Barnett</div>
+          <div class="author-meta">Local Guide · 6 months ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote-mark">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Excellent service by Charles and his employees. I've been servicing and repairing my cars at his garage for some 20 years now. I've also recommended him to other members of my family and friends.</p>
+      <div class="review-author">
+        <div class="author-avatar">JB</div>
+        <div>
+          <div class="author-name">Joseph Brincat</div>
+          <div class="author-meta">Local Guide · 33 reviews</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote-mark">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Have been going to this auto shop for nearly 13 years and have always been satisfied with the work offered here. I also find the staff to be very helpful, professional and courteous.</p>
+      <div class="review-author">
+        <div class="author-avatar">DB</div>
+        <div>
+          <div class="author-name">Denise Baker</div>
+          <div class="author-meta">Local Guide · 73 reviews</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote-mark">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Top from the tops. Excellent service, nice staff, helpful and kind which is the most important for the customer. I've been using his service for the last 15 years.</p>
+      <div class="review-author">
+        <div class="author-avatar">MZ</div>
+        <div>
+          <div class="author-name">Mark Zammit</div>
+          <div class="author-meta">2 years ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote-mark">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Top mechanic — great service, honest about what work needs to be done and not a rip off like a lot of mechanics in Malta.</p>
+      <div class="review-author">
+        <div class="author-avatar">MM</div>
+        <div>
+          <div class="author-name">MegaMichele1965</div>
+          <div class="author-meta">Local Guide · 2 years ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote-mark">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Charlie is not only a professional mechanic but a loyal friend. Always helpful — best AC engineer in Malta.</p>
+      <div class="review-author">
+        <div class="author-avatar">RC</div>
+        <div>
+          <div class="author-name">Richard Ciappara</div>
+          <div class="author-meta">Local Guide · 106 reviews</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <div class="section-eyebrow reveal">Get In Touch</div>
+    <h2 class="section-title reveal">Visit the<br>Garage</h2>
+    <p class="section-sub reveal" style="margin-bottom:2.5rem">Drop by, give us a call, or send a message. We're here to help with any car concern you have.</p>
+
+    <div class="contact-item reveal">
+      <div class="contact-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.28-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div>
+        <div class="contact-item-label">Phone</div>
+        <div class="contact-item-value"><a href="tel:99452732">9945 2732</a></div>
+      </div>
+    </div>
+
+    <div class="contact-item reveal">
+      <div class="contact-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div>
+        <div class="contact-item-label">Address</div>
+        <div class="contact-item-value">Triq Buqana, Ir-Rabat, Malta</div>
+      </div>
+    </div>
+
+    <div class="contact-item reveal">
+      <div class="contact-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <div>
+        <div class="contact-item-label">Opening Hours</div>
+        <div class="hours-grid">
+          <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">6:00 am – 6:00 pm</span></div>
+          <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">6:00 am – 6:00 pm</span></div>
+          <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">6:00 am – 6:00 pm</span></div>
+          <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">6:00 am – 6:00 pm</span></div>
+          <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">6:00 am – 6:00 pm</span></div>
+          <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">6:00 am – 1:00 pm</span></div>
+          <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time" style="color:var(--muted)">Closed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="contact-form reveal">
+    <div class="form-title">Send Us a Message</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="John" id="fname">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Doe" id="lname">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="+356 0000 0000" id="phone">
+    </div>
+    <div class="form-group">
+      <label>Service Needed</label>
+      <select id="service">
+        <option value="" disabled selected>Select a service…</option>
+        <option>Full Car Servicing</option>
+        <option>Engine / Mechanical Repair</option>
+        <option>AC Service & Repair</option>
+        <option>Wheel Alignment</option>
+        <option>Auto Electrical</option>
+        <option>Diagnostics & Inspection</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Describe your issue or ask a question…" id="message"></textarea>
+    </div>
+    <button class="form-submit" id="formSubmit">Send Message</button>
+    <div class="form-success" id="formSuccess">
+      ✓ &nbsp;Thank you! We'll be in touch with you shortly.
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3232.123!2d14.394!3d35.884!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x130e45287f4b0001%3A0x0!2sTriq+Buqana%2C+Ir-Rabat%2C+Malta!5e0!3m2!1sen!2smt!4v1!5m2!1sen!2smt"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Charles Auto Mechanic location map">
+    </iframe>
+    <div class="map-overlay-label">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Triq Buqana, Ir-Rabat, Malta</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="footer-logo">Charles <span>Auto</span></a>
+      <p class="footer-tagline">Trusted mechanics in Rabat since the early 2000s.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="tel:99452732">9945 2732</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2025 Charles Auto Mechanic · Triq Buqana, Ir-Rabat, Malta</p>
+    <div class="footer-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      4.9 on Google · Wheelchair Accessible
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  document.getElementById('formSubmit').addEventListener('click', () => {
+    const fname = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    if (!fname || !phone || !service) {
+      alert('Please fill in your name, phone number, and service needed.');
+      return;
+    }
+    document.getElementById('formSubmit').textContent = 'Sending…';
+    setTimeout(() => {
+      document.getElementById('formSubmit').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }, 900);
+  });
+
+  // Navbar shrink on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.height = window.scrollY > 60 ? '56px' : '68px';
+  });
+</script>
+</body>
+</html>
